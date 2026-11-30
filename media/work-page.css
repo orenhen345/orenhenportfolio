@@ -70,7 +70,6 @@
   font-display: swap;
 }
 
-
 *,
 *::before,
 *::after {
@@ -119,35 +118,6 @@ html:has(body.work-page.work-3d-rigging) {
 }
 
 .work-page.work-3d-rigging .work-3d-rigging-connect-wrap .work-connect-frame .home-contact-frame {
-  margin-bottom: 0;
-  padding-bottom: 0;
-}
-
-body.work-page.work-jazz-night {
-  background-color: #ffffcf;
-  /* סוף גלילה = תחתית פריים הקונקט — לא min-height:100vh שמייצר זנב גלילה */
-  min-height: unset;
-}
-
-/* work-jazz-night: סוף גלילה מיושר לפריים קונקט (כמו work-3d-rigging / all-projects) */
-html:has(body.work-page.work-jazz-night) {
-  height: auto;
-  min-height: 0;
-  overflow-x: clip;
-  scroll-padding-bottom: 0;
-  background-color: #ffffcf;
-}
-
-.work-page.work-jazz-night .work-page-inner {
-  min-height: unset;
-}
-
-.work-page.work-jazz-night .work-jazz-night-connect-wrap .work-connect-frame {
-  flex-grow: 0;
-  margin-bottom: 0;
-}
-
-.work-page.work-jazz-night .work-jazz-night-connect-wrap .work-connect-frame .home-contact-frame {
   margin-bottom: 0;
   padding-bottom: 0;
 }
@@ -482,11 +452,6 @@ body.work-page.work-your-way-to-save-time {
   color: var(--work-muted);
 }
 
-.work-page.work-jazz-night .work-hero-poster {
-  object-position: top center;
-  background-position: top center;
-}
-
 .work-page .work-content-wrapper {
   margin-top: calc(-33vh + 280px);
 }
@@ -496,8 +461,7 @@ body.work-page.work-your-way-to-save-time {
 .work-page.work-your-way-to-save-time .work-content-inner,
 .work-page.work-3d-animation .work-content-inner,
 .work-page.work-animation-studies .work-content-inner,
-.work-page.work-3d-rigging .work-content-inner,
-.work-page.work-jazz-night .work-content-inner {
+.work-page.work-3d-rigging .work-content-inner {
   transform: translateY(-24px);
   padding-top: clamp(5.8rem, 14vh, 8.2rem);
   padding-bottom: 3.25rem;
@@ -731,7 +695,6 @@ body.work-page.work-your-way-to-save-time {
   z-index: 1;
 }
 
-
 .work-page.work-animix-festival .work-content-inner {
   z-index: 1;
 }
@@ -943,8 +906,7 @@ body.work-page.work-your-way-to-save-time {
 .work-page.work-your-way-to-save-time .cyan-project-content > .work-connect-frame,
 .work-page.work-3d-animation .work-3d-animation-connect-wrap .work-connect-frame,
 .work-page.work-animation-studies .work-animation-studies-connect-wrap .work-connect-frame,
-.work-page.work-3d-rigging .work-3d-rigging-connect-wrap .work-connect-frame,
-.work-page.work-jazz-night .work-jazz-night-connect-wrap .work-connect-frame {
+.work-page.work-3d-rigging .work-3d-rigging-connect-wrap .work-connect-frame {
   align-self: stretch;
   margin-top: 0;
   max-height: none;
@@ -1258,7 +1220,6 @@ body.work-page.work-your-way-to-save-time {
   text-align: center;
   color: #12161b;
 }
-
 
 .work-page.work-3d-animation .work-3d-animation-pink-frame-crop {
   position: relative;
@@ -1642,62 +1603,6 @@ body.work-page.work-your-way-to-save-time {
   transform: none;
 }
 
-.work-page .work-connect-frame .hero-footer-bar {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: auto;
-  min-height: clamp(88px, 14vw, 220px);
-  max-height: none;
-  flex-shrink: 0;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background: #b4dcff;
-  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.15);
-}
-
-.work-page .work-connect-frame .hero-footer-bar-marquee {
-  width: 100%;
-  overflow: hidden;
-  padding: 10px clamp(0.5rem, 2vw, 1.25rem);
-}
-
-.work-page .work-connect-frame .hero-footer-bar-marquee-inner {
-  display: inline-flex;
-  align-items: center;
-  gap: 183px;
-  padding: 10px;
-  white-space: nowrap;
-  animation: marquee-left 104s linear infinite;
-}
-
-.work-page .work-connect-frame .marquee-item {
-  display: inline-block;
-  color: #1a1a1a;
-  font-size: clamp(4rem, 8vw, 5rem);
-  font-weight: 500;
-}
-
-.work-page .work-connect-frame .marquee-blender { font-family: "Barlow", sans-serif; }
-.work-page .work-connect-frame .marquee-procreate { font-family: "Cormorant Garamond", serif; }
-.work-page .work-connect-frame .marquee-maya { font-family: "Oswald", sans-serif; }
-.work-page .work-connect-frame .marquee-adobe { font-family: "Source Sans 3", sans-serif; }
-.work-page .work-connect-frame .marquee-cursor { font-family: "JetBrains Mono", monospace; }
-.work-page .work-connect-frame .marquee-figma { font-family: "Inter", sans-serif; }
-
-/* Icons injected by media/work-page.js (deterministic marquee icons). */
-.work-page .work-connect-frame .hero-footer-bar-marquee-inner .marquee-icon {
-  display: inline-block;
-  width: 112px;
-  height: 112px;
-  flex: 0 0 auto;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-}
-
 .work-page .work-connect-frame .home-contact-frame {
   position: relative;
   z-index: 1;
@@ -1819,7 +1724,6 @@ body.work-page.work-your-way-to-save-time {
 .work-page.work-3d-animation .work-connect-frame .home-contact-frame,
 .work-page.work-animation-studies .work-connect-frame .home-contact-frame,
 .work-page.work-3d-rigging .work-connect-frame .home-contact-frame,
-.work-page.work-jazz-night .work-connect-frame .home-contact-frame,
 .work-page.work-sunset .work-connect-frame .home-contact-frame,
 .work-page.work-chasing-stars .work-connect-frame .home-contact-frame {
   overflow: hidden;
@@ -1866,23 +1770,9 @@ body.work-page.work-your-way-to-save-time {
   word-wrap: break-word;
 }
 
-.work-page .work-connect-frame .marquee-item {
-  font-size: clamp(1.25rem, 5vw, 3.25rem);
-}
-
-@keyframes marquee-left {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
 /* work-your-way-to-save-time,4,7: section נמתח עם ה-wrapper. work-3d-rigging — min-height:auto (לקסיקון כמו work-animation-studies; לא 100% — זנב גלילה). work-dan-david — clamp */
 .work-page.work-your-way-to-save-time .work-content-section,
-.work-page.work-3d-animation .work-content-section,
-.work-page.work-jazz-night .work-content-section {
+.work-page.work-3d-animation .work-content-section {
   overflow: visible;
   min-height: 100%;
 }
@@ -1909,8 +1799,7 @@ body.work-page.work-your-way-to-save-time {
 .work-page.work-your-way-to-save-time .work-content-inner,
 .work-page.work-3d-animation .work-content-inner,
 .work-page.work-animation-studies .work-content-inner,
-.work-page.work-3d-rigging .work-content-inner,
-.work-page.work-jazz-night .work-content-inner {
+.work-page.work-3d-rigging .work-content-inner {
   position: absolute;
   top: 0;
   left: 50%;
@@ -1922,8 +1811,7 @@ body.work-page.work-your-way-to-save-time {
 .work-page.work-dan-david .work-content-wrapper,
 .work-page.work-your-way-to-save-time .work-content-wrapper,
 .work-page.work-3d-animation .work-content-wrapper,
-.work-page.work-animation-studies .work-content-wrapper,
-.work-page.work-jazz-night .work-content-wrapper {
+.work-page.work-animation-studies .work-content-wrapper {
   position: relative;
   min-height: clamp(2200px, 230vw, 3200px);
 }
@@ -1958,8 +1846,7 @@ body.work-page.work-your-way-to-save-time {
 .work-page.work-your-way-to-save-time .work-content-svg,
 .work-page.work-3d-animation .work-content-svg,
 .work-page.work-animation-studies .work-content-svg,
-.work-page.work-3d-rigging .work-content-svg,
-.work-page.work-jazz-night .work-content-svg {
+.work-page.work-3d-rigging .work-content-svg {
   z-index: 0;
   top: 0;
   inset: auto 0 auto 0;
@@ -1970,8 +1857,7 @@ body.work-page.work-your-way-to-save-time {
 .work-page.work-your-way-to-save-time .work-content-fill,
 .work-page.work-3d-animation .work-content-fill,
 .work-page.work-animation-studies .work-content-fill,
-.work-page.work-3d-rigging .work-content-fill,
-.work-page.work-jazz-night .work-content-fill {
+.work-page.work-3d-rigging .work-content-fill {
   position: absolute;
   top: calc(var(--work-hero-transition-h) - 2px);
   right: 0;
@@ -1990,9 +1876,7 @@ body.work-page.work-your-way-to-save-time {
 .work-page.work-animation-studies .work-content-section,
 .work-page.work-animation-studies .work-content-inner,
 .work-page.work-3d-rigging .work-content-section,
-.work-page.work-3d-rigging .work-content-inner,
-.work-page.work-jazz-night .work-content-section,
-.work-page.work-jazz-night .work-content-inner {
+.work-page.work-3d-rigging .work-content-inner {
   position: relative;
   z-index: 1;
 }
@@ -2038,119 +1922,6 @@ body.work-page.work-your-way-to-save-time {
   left: auto;
   margin-inline: auto;
   transform: translateY(176px);
-}
-
-/*
-  work-jazz-night: כותרת + תיאור; פריים אדום (SVG מפיגמה) + iframe במחסנית; פריים קונקט.
-*/
-.work-page.work-jazz-night .work-content-wrapper {
-  min-height: auto;
-  margin-bottom: 0;
-  height: fit-content;
-}
-
-.work-page.work-jazz-night .work-content-section {
-  min-height: auto;
-  overflow: visible;
-  align-items: flex-start;
-}
-
-.work-page.work-jazz-night .work-content-inner {
-  position: relative;
-  top: auto;
-  left: auto;
-  margin-inline: auto;
-  /* translateY(176px) חיובי — לא אותו “זנב” כמו lift שלילי ב-work-3d-rigging; סוף הגלילה נשען על fill בתוך section + html/body */
-  transform: translateY(176px);
-  align-items: flex-start;
-  justify-content: flex-start;
-  text-align: left;
-  /* בלי padding-bottom משותף לעמודי עבודה — אחרת זנב גלילה מתחת לפריים קונקט (#12161B) */
-  padding-bottom: 0;
-}
-
-/* מחסנית: SVG אבסולוטי (#662222) + iframe מעל — בלי רקע מלבני על המיכל (מונע קו ישר במקום גלים) */
-.work-page.work-jazz-night .work-jazz-night-package.work-jazz-night-frame-stack {
-  position: relative;
-  width: 100vw;
-  max-width: none;
-  margin-top: calc(clamp(1.5rem, 4vw, 2.5rem) + 180px);
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  align-self: stretch;
-  overflow: hidden;
-  isolation: isolate;
-  background: transparent;
-}
-
-.work-page.work-jazz-night .work-jazz-night-blob-frame {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: auto;
-  z-index: 1;
-  pointer-events: none;
-  display: block;
-  aspect-ratio: 1920 / 3171;
-  max-width: none;
-}
-
-.work-page.work-jazz-night .work-jazz-night-live-preview {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 1000px;
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: calc(200px + 400px - 300px);
-  align-self: stretch;
-}
-
-.work-page.work-jazz-night .work-jazz-night-iframe-wrapper {
-  position: relative;
-  width: 100%;
-  /* הוקטן ב־50px מהמקור (600–800px) */
-  height: clamp(550px, 65vh, 750px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
-  background: #0d0f12;
-}
-
-.work-page.work-jazz-night .work-jazz-night-iframe-wrapper iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-/* work-jazz-night mobile: הזזת ה-iframe למעלה בלי translate (ההורה עם overflow:hidden חותך transform) */
-@media (max-width: 900px) {
-  .work-page.work-jazz-night .work-jazz-night-live-preview {
-    margin-top: calc(200px + 400px - 300px - 200px);
-  }
-}
-
-/* work-jazz-night: פריים קונקט — רצף צבע מה-blob */
-.work-page.work-jazz-night .work-jazz-night-connect-wrap {
-  /* .work-content-inner is a flex column with gap:16px — that gap before this
-     wrap is empty (nothing paints it), exposing the dark .work-content-fill
-     behind everything. Cancel it here; the wrap's own background-color
-     covers the real visual spacing (padding-top below). */
-  margin-top: -16px;
-  padding-top: 100px;
-  width: 100vw;
-  max-width: none;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  box-sizing: border-box;
-  background-color: #662222;
-  pointer-events: auto;
-  position: relative;
-  z-index: 4;
-  overflow: visible;
 }
 
 /* work-3d-rigging: כותרת + טקסט + פריים מנטה — offset אנכי (1100px = קודם +1500px, הועלה 400px) */
@@ -2287,9 +2058,6 @@ body.work-page.work-your-way-to-save-time {
   height: 100%;
   border: 0;
 }
-
-
-
 
 @media (max-width: 900px) {
   .work-content-inner {
@@ -2451,8 +2219,7 @@ body.work-page.work-your-way-to-save-time {
   .work-page.work-your-way-to-save-time .cyan-project-content > .work-connect-frame,
   .work-page.work-3d-animation .work-3d-animation-connect-wrap .work-connect-frame,
   .work-page.work-animation-studies .work-animation-studies-connect-wrap .work-connect-frame,
-  .work-page.work-3d-rigging .work-3d-rigging-connect-wrap .work-connect-frame,
-  .work-page.work-jazz-night .work-jazz-night-connect-wrap .work-connect-frame {
+  .work-page.work-3d-rigging .work-3d-rigging-connect-wrap .work-connect-frame {
     width: 100vw;
     max-width: none;
     margin-left: calc(50% - 50vw);
@@ -2465,13 +2232,9 @@ body.work-page.work-your-way-to-save-time {
     justify-items: stretch;
   }
 
-  .work-page .work-connect-frame .hero-footer-bar-marquee-inner {
-    gap: clamp(1.5rem, 4vw, 3rem);
-  }
+  
 
-  .work-page .work-connect-frame .marquee-item {
-    font-size: clamp(1.5rem, 5vw, 3rem);
-  }
+  
 }
 
 /*
@@ -2591,9 +2354,7 @@ body.work-page.work-your-way-to-save-time {
     padding-bottom: 0;
   }
 
-  .work-page.work-jazz-night .work-content-inner {
-    padding-bottom: 0;
-  }
+  
 
   .work-page.work-dan-david .work-content-inner {
     padding-bottom: 0;
@@ -2660,7 +2421,6 @@ body.work-page.work-your-way-to-save-time {
   .work-page.work-3d-animation .work-content-wrapper,
   .work-page.work-animation-studies .work-content-wrapper,
   .work-page.work-3d-rigging .work-content-wrapper,
-  .work-page.work-jazz-night .work-content-wrapper,
   .work-page.work-sunset .work-content-wrapper,
   .work-page.work-chasing-stars .work-content-wrapper {
     margin-top: 0;

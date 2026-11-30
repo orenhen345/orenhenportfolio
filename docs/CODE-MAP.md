@@ -20,10 +20,10 @@
 
 ```
 index.html              ← דף הבית עצמו (המבנה שלו)
-pages/                  ← 9 עמודי העבודות (sunset.html, 3d-rigging.html וכו׳)
+pages/                  ← 8 עמודי העבודות (sunset.html, 3d-rigging.html וכו׳)
 media/                  ← CSS + JS + אייקונים של האתר עצמו
   ├─ styles.css         ← עיצוב דף הבית
-  ├─ work-page.css      ← עיצוב משותף לכל 9 עמודי העבודות
+  ├─ work-page.css      ← עיצוב משותף לכל 8 עמודי העבודות
   ├─ home.js            ← ההתנהגות (JS) של דף הבית — כפתור השתקה, אנימציות טקסט וכו'
   ├─ work-page.js        ← JS משותף לעמודי העבודות (למשל האייקונים בתחתית)
   └─ work-mute.js        ← JS של כפתור ההשתקה בעמודי העבודות
@@ -47,7 +47,6 @@ raw-sources/            ← חומר גלם שעוד לא פורסם באתר (�
 | 3D Animation | `pages/3d-animation.html` | `work-3d-animation` |
 | Animation Studies | `pages/animation-studies.html` | `work-animation-studies` |
 | 3D Rigging | `pages/3d-rigging.html` | `work-3d-rigging` |
-| Jazz night | `pages/jazz-night.html` | `work-jazz-night` |
 
 **למה זה חשוב:** ב־`work-page.css` כתובים כללים לפי ה־class (למשל `.work-page.work-sunset .something`). מחפשים את שם העבודה ומוצאים את הכל.
 

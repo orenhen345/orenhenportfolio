@@ -73,10 +73,9 @@
 | 3D Animation | `pages/3d-animation.html` | `work-3d-animation` |
 | Animation Studies | `pages/animation-studies.html` | `work-animation-studies` |
 | 3D Rigging | `pages/3d-rigging.html` | `work-3d-rigging` |
-| Jazz night | `pages/jazz-night.html` | `work-jazz-night` |
 
 ### שיעורים טכניים שנלמדו (כדי לא לחזור על טעויות)
-- כותרת העבודה (`.project-name`) ופסקת התיאור (`.words-about`) מעוצבות בחוק משותף אחד, כולל מרכוז עצמי (`align-self`/`margin: auto`). לא להוסיף להן override לפי עמוד. בחלק מהדפים (למשל Jazz night) המיכל מיושר לשמאל, והמרכוז חייב לבוא מהחוק עצמו.
+- כותרת העבודה (`.project-name`) ופסקת התיאור (`.words-about`) מעוצבות בחוק משותף אחד, כולל מרכוז עצמי (`align-self`/`margin: auto`). לא להוסיף להן override לפי עמוד. בחלק מהדפים (למשל Jazz night, שנמחק מאז) המיכל היה מיושר לשמאל, והמרכוז חייב לבוא מהחוק עצמו.
 - override במובייל עם אותה ספציפיות חייב להופיע **אחרי** חוק הבסיס בקובץ, גם כשהוא בתוך `@media`.
 - במובייל, `.work-video-fixed` הוא `position:relative` ולא fixed, ולכן צורות SVG עם "חורים" חושפות את רקע ה־body ולא את הווידאו.
 - גובה מעבר ה־hero משותף לכל הדפים דרך `--work-hero-transition-h` ב־`:root`, ויש לו override במובייל.

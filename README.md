@@ -9,7 +9,7 @@
 ```
 Portfolio/
 ├── index.html              ← עמוד בית (כולל את כל 9 העבודות, במוזאיקה)
-├── pages/sunset.html, 3d-rigging.html … (9 עבודות, שם הקובץ = שם העבודה)
+├── pages/sunset.html, 3d-rigging.html … (8 עבודות, שם הקובץ = שם העבודה)
 ├── media/                  ← קוד ונכסי עיצוב של האתר (CSS/JS/אייקונים)
 │   ├── styles.css
 │   ├── home.js             ← לוגיקת דף הבית (וידאו, mute, WELCOME, מארקי)

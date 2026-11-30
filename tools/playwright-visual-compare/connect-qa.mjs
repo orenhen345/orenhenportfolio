@@ -47,7 +47,7 @@ async function main() {
 
     const w5 = await measure(page, {
       a: ".work-animation-studies-row--stack .work-animation-studies-video-slot",
-      b: ".work-animation-studies-connect-wrap .hero-footer-bar",
+      b: ".work-animation-studies-connect-wrap .home-contact-frame",
     });
 
     await page.goto(work6, { waitUntil: "networkidle", timeout: 90000 });
@@ -62,7 +62,7 @@ async function main() {
 
     const w6 = await measure(page, {
       a: ".work-3d-rigging-mint-frame__slot--secondary .work-3d-rigging-video-slot",
-      b: ".work-3d-rigging-connect-wrap .hero-footer-bar",
+      b: ".work-3d-rigging-connect-wrap .home-contact-frame",
     });
 
     results.push({ zoom, work5: w5, work6: w6 });
@@ -71,7 +71,7 @@ async function main() {
 
   await browser.close();
 
-  console.log("Connect gap QA (px): bottom(video block) → top(marquee/footer bar)\n");
+  console.log("Connect gap QA (px): bottom(video block) → top(contact frame)\n");
   for (const r of results) {
     console.log(`zoom=${r.zoom}`);
     console.log("  work-animation-studies:", r.work5);
