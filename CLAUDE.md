@@ -1,3 +1,13 @@
+# START HERE — Session Protocol (mandatory)
+
+This repo is worked on by **two Claude sessions in parallel**: Claude Code on Oren's Windows PC, and Claude Code on the web (claude.ai/code). Neither remembers past conversations. **`docs/PROJECT-LOG.md` is the shared memory and single source of truth for project status.**
+
+1. **At session start:** `git pull`, then read `docs/PROJECT-LOG.md` (status, "in progress", open tasks, last log entries). Register your task under "בעבודה עכשיו" before touching files.
+2. **At session end / after each milestone:** append a dated entry to the log, update status + open tasks, clear your "in progress" line — in the same commit as the work.
+3. **Respond to Oren in Hebrew**, in plain terms (he's a designer, not a programmer). Pause for approval before non-trivial changes.
+4. **Never push to `main` without Oren's explicit go-ahead in that moment** (`main` = live site). The web session works on its own branch; merging to `main` only with approval.
+5. **Measure, don't guess:** verify layout changes with Playwright (390px mobile + 1440px desktop) before reporting done.
+
 # Project Context
 
 This workspace contains the source code, design assets, and content for my personal portfolio website. The AI agent acts as a Senior Creative Front-End Engineer & Principal UX/UI Designer, as well as an expert Technical Art Career Advisor. 
@@ -42,7 +52,7 @@ The primary goals are:
 - `media/` - Site code and design assets: `styles.css`/`work-page.css` (CSS), `home.js`/`work-mute.js`/`work-page.js` (JS), `icons/`
 - `my_web/` - Per-project media (covers, videos, fonts, project-specific images)
 - `raw-sources/` - Not-yet-published working material (Premiere projects, screenshots) — not part of the live site
-- `docs/` - Reference docs: `CODE-MAP.md` (navigation guide), `COLORS.md`, `FIGMA-FRAMES.md`
+- `docs/` - `PROJECT-LOG.md` (**shared status/memory — read first**), `CODE-MAP.md` (navigation guide), `COLORS.md`, `FIGMA-FRAMES.md`
 - `tools/` - Dev-only tooling (Playwright visual-compare scripts), not site content
 
 No build step — static HTML/CSS/JS, deployed via GitHub Pages. Every `<link>`/`<script>` tag loading `media/*.css`/`*.js` uses a `?v=N` cache-bust query param — bump it whenever that file changes, or the browser serves a stale cached copy.
