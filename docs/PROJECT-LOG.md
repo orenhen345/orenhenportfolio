@@ -33,7 +33,7 @@
    - **`main` הוא רק לגרסאות סופיות** (ממנו נבנה האתר החי). מיזוג מ־`DEV` ל־`main` רק כשמשהו גמור, ורק באישור מפורש של אורן באותו רגע.
 3. **למדוד ולא לנחש:** כל שינוי ב־CSS או בפריסה נבדק ברינדור אמיתי (Playwright: `getBoundingClientRect`, צילומי מסך, סימולציית קליק או מגע) לפני שמדווחים שזה עובד. גם במובייל (390px) וגם בדסקטופ (1440px).
 4. **Cache-bust:** כל עריכה של `media/*.css` או `media/*.js` מחייבת להעלות את `?v=N` בכל תגית `<link>` או `<script>` שטוענת את הקובץ, ב־`index.html` ובכל 9 הדפים. בלי זה הדפדפן מגיש גרסה ישנה.
-5. **שם הקובץ ≠ ה־class הפנימי** (טבלה בהמשך). לפני עריכת עיצוב של דף, לבדוק את `<body class="work-page work-N">`.
+5. **שם אחד לכל עבודה:** הקובץ, ה־class וה־`<title>` זהים (`pages/sunset.html` = `work-sunset` = "Sunset"). עבודה חדשה מקבלת שם באותה שיטה. טבלה בהמשך.
 6. לשמור על הקול האמנותי של אורן. משפרים ומלטשים, לא מחליפים.
 
 ---
@@ -47,7 +47,7 @@
 | נתיב | תוכן |
 |---|---|
 | `index.html` | דף הבית: וידאו showreel, WELCOME, פסיפס של 9 כרטיסי עבודות, מארקי, יצירת קשר |
-| `pages/work-1..9.html` | דפי הפרויקטים |
+| `pages/<שם-העבודה>.html` | 9 דפי הפרויקטים (למשל `sunset.html`) |
 | `media/styles.css` | עיצוב דף הבית |
 | `media/work-page.css` | עיצוב משותף לכל דפי העבודות (כ־3200 שורות, רובן התאמות לכל דף לפי פיגמה) |
 | `media/home.js` | התנהגות דף הבית (mute, אנימציות טקסט, מארקי) |
@@ -61,21 +61,22 @@
 | `tools/playwright-visual-compare/` | כלי בדיקה ויזואלית, לא חלק מהאתר |
 | `Technical-Artist-Learning-Roadmap.pdf` | מפת הלמידה של אורן לכיוון TA |
 
-### מיפוי דפים (חשוב!)
+### שמות העבודות (שם אחד: קובץ = class = title)
 
-| קובץ | פרויקט | class פנימי ב־CSS |
+| עבודה | קובץ | class ב־CSS |
 |---|---|---|
-| `work-1.html` | Sunset | `work-8` |
-| `work-2.html` | Animix festival | `work-1` |
-| `work-3.html` | Chasing Stars | `work-9` |
-| `work-4.html` | Dan David | `work-2` |
-| `work-5.html` | Your Way to Save Time | `work-3` |
-| `work-6.html` | 3D Animation | `work-4` |
-| `work-7.html` | My Exercises | `work-5` |
-| `work-8.html` | 3D Rigging | `work-6` |
-| `work-9.html` | Jazz Night | `work-7` |
+| Sunset | `pages/sunset.html` | `work-sunset` |
+| Animix festival | `pages/animix-festival.html` | `work-animix-festival` |
+| Chasing Stars | `pages/chasing-stars.html` | `work-chasing-stars` |
+| Dan David | `pages/dan-david.html` | `work-dan-david` |
+| Your way to Save time | `pages/your-way-to-save-time.html` | `work-your-way-to-save-time` |
+| 3D Animation | `pages/3d-animation.html` | `work-3d-animation` |
+| Animation Studies | `pages/animation-studies.html` | `work-animation-studies` |
+| 3D Rigging | `pages/3d-rigging.html` | `work-3d-rigging` |
+| Jazz night | `pages/jazz-night.html` | `work-jazz-night` |
 
 ### שיעורים טכניים שנלמדו (כדי לא לחזור על טעויות)
+- כותרת העבודה (`.project-name`) ופסקת התיאור (`.words-about`) מעוצבות בחוק משותף אחד, כולל מרכוז עצמי (`align-self`/`margin: auto`). לא להוסיף להן override לפי עמוד. בחלק מהדפים (למשל Jazz night) המיכל מיושר לשמאל, והמרכוז חייב לבוא מהחוק עצמו.
 - override במובייל עם אותה ספציפיות חייב להופיע **אחרי** חוק הבסיס בקובץ, גם כשהוא בתוך `@media`.
 - במובייל, `.work-video-fixed` הוא `position:relative` ולא fixed, ולכן צורות SVG עם "חורים" חושפות את רקע ה־body ולא את הווידאו.
 - גובה מעבר ה־hero משותף לכל הדפים דרך `--work-hero-transition-h` ב־`:root`, ויש לו override במובייל.
@@ -92,15 +93,12 @@
 
 ## בעבודה עכשיו
 <!-- פורמט: - [סשן: מחשב/ווב] משימה (קבצים עיקריים): מאז תאריך -->
-- [סשן: ווב] סקירה ותוכנית: שמות העמודים בקוד (קבצים, class, title) ויישור טיפוגרפיה בכותרות ובטקסטים (index.html, pages/*.html, media/work-page.css, media/styles.css): מאז 2026-11-30. בשלב הזה רק בדיקה, בלי שינוי קבצים.
+- (ריק)
 
 ## משימות פתוחות (לפי עדיפות)
-1. **באגים קטנים:**
-   - ב־`pages/work-4.html` הכותרת (`<title>`) היא "Animix festival" במקום Dan David.
-   - ב־`pages/work-9.html` כתוב "Jazz nigth" במקום Jazz night.
-2. **דף 3D Rigging** (`pages/work-8.html`) **כתבנית Making Of ל־TA:** תהליך, היררכיית קונטרולרים, weight painting, סקריפטים, לפני/אחרי. צריך לבקש מאורן את החומרים.
-3. להחליט אילו פרויקטים נוספים מקבלים פירוק טכני, ולסדר את הפסיפס בדף הבית כך שעבודות ה־TA יהיו בולטות.
-4. לעבור על `Technical-Artist-Learning-Roadmap.pdf` ולגזור ממנו תוכן או פרויקטים לאתר.
+1. **דף 3D Rigging** (`pages/3d-rigging.html`) **כתבנית Making Of ל־TA:** תהליך, היררכיית קונטרולרים, weight painting, סקריפטים, לפני/אחרי. צריך לבקש מאורן את החומרים.
+2. להחליט אילו פרויקטים נוספים מקבלים פירוק טכני, ולסדר את הפסיפס בדף הבית כך שעבודות ה־TA יהיו בולטות.
+3. לעבור על `Technical-Artist-Learning-Roadmap.pdf` ולגזור ממנו תוכן או פרויקטים לאתר.
 
 ---
 
@@ -123,3 +121,14 @@
 - נבדק מחדש: `work-4.html` הוא **Dan David**. הבאג הוא רק ב־`<title>` שכתוב בו "Animix festival". ב־`docs/CODE-MAP.md` השורה הזאת עדיין שגויה, ותתוקן יחד עם באג הכותרות.
 - הועלה עותק של האתר מ־`main` (`b0fae7e`) כ־Artifact פרטי ב־claude.ai, כבסיס להשוואה ולמוקאפים. הסרטונים מ־Vimeo לא מתנגנים בו.
 - נשאר פתוח: אין שינוי ב"משימות פתוחות". הצעד הבא, אחרי אישור של אורן: באגי הכותרות ואחריהם מוקאפ Making Of לדף 3D Rigging.
+
+### 2026-11-30 | סשן: ווב — שמות אחידים + יישור טיפוגרפיה
+**נעשה (באישור אורן):**
+- **שמות:** 9 הדפים שונו מ־`work-1..9.html` לשם העבודה (`sunset.html`, `animix-festival.html`, `chasing-stars.html`, `dan-david.html`, `your-way-to-save-time.html`, `3d-animation.html`, `animation-studies.html`, `3d-rigging.html`, `jazz-night.html`). ה־class הפנימי שונה בהתאם (`work-8` → `work-sunset` וכו׳), כולל ה־classים הנגזרים (`work-6-mint-frame` → `work-3d-rigging-mint-frame`) ומשתנה ה־CSS `--work-3d-rigging-gap-mint-to-connect`. עודכנו כל הקישורים (פסיפס בבית, חיצי הבא/הקודם), הקוד, המסמכים וכלי ה־Playwright (שהנתיבים בהם היו שבורים עוד קודם).
+- **כותרות:** Dan David קיבל `<title>` נכון. "Jazz nigth" תוקן ל־"Jazz night" (title, h1, alt, תווית הכרטיס בבית, שם קובץ הכריכה). העבודה עם שלושת השמות נקראת עכשיו **Animation Studies** בכל מקום (title, alt, תווית בבית, כריכה `Animation Studies.jpg`). ה־h1 השני בדף ("My Exercises") הפך ל־h2. ל־Chasing Stars נוספה h1 נסתרת (`.visually-hidden`), כי הכותרת שלו היא אנימציית תמונות.
+- **טיפוגרפיה:** חוק משותף אחד לכותרת ולתיאור בכל הדפים: כותרת ב־Sen, תיאור ב־Inter (נוסף ל־Google Fonts בכל דף), מרווח 1rem+30px, רוחב 38rem, צבע `--work-muted`, ממורכז. נמחקו 6 חוקים פרטיים שדרסו אותו (Sunset, Animix, Chasing Stars, Jazz night ×2, הקבוצה של שאר הדפים), וה־`@font-face` של AnimixInter, שכבר לא בשימוש. ל־3D Rigging נוסף flex ל־`.work-3d-rigging-project-heading` כדי שהמרווח יהיה זהה.
+- `work-page.css` ‏?v=33 → ?v=34 בכל 9 הדפים.
+**נמדד (Playwright, 390 + 1440):** כל 9 הכותרות והתיאורים ממורכזים (±0.5px). המרווח כותרת→תיאור זהה: 120px במחשב, 95px בנייד (חוץ מ־Your way to Save time בנייד, שהכותרת שלו בשתי שורות). שאר הדף נבדק מול "לפני": רק 3D Rigging (+16px), Jazz night ו־Chasing Stars ירדו מעט, כצפוי. בלי שבירות.
+**שים לב:** Google Fonts חסום בסביבת הווב, אז שבירת השורות עם הפונט האמיתי לא נבדקה. כדאי לבדוק בעין באתר. הכתובות הישנות `pages/work-N.html` כבר לא קיימות.
+**נשאר פתוח:** ראו "משימות פתוחות".
+

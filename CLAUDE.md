@@ -48,7 +48,7 @@ The primary goals are:
 # Workspace Structure
 
 - `index.html` - Home page (all 9 works shown in a mosaic grid)
-- `pages/` - Individual project case study pages (`work-1.html` … `work-9.html`; the file number does **not** match the page's internal `work-N` CSS class — check `<body class="work-page work-N">` before editing styles, see `docs/CODE-MAP.md`)
+- `pages/` - Individual project case study pages, one name per work: `pages/<slug>.html` + `<body class="work-page work-<slug>">` + matching `<title>` (e.g. `sunset.html` / `work-sunset`). Table in `docs/CODE-MAP.md`. The shared title/description styles live in `.project-name` / `.words-about` — no per-page overrides.
 - `media/` - Site code and design assets: `styles.css`/`work-page.css` (CSS), `home.js`/`work-mute.js`/`work-page.js` (JS), `icons/`
 - `my_web/` - Per-project media (covers, videos, fonts, project-specific images)
 - `raw-sources/` - Not-yet-published working material (Premiere projects, screenshots) — not part of the live site

@@ -1,5 +1,5 @@
 /**
- * צילום מסך מלא של work-5 vs work-6 (אותו viewport) — להרצה:
+ * צילום מסך מלא של work-animation-studies vs work-3d-rigging (אותו viewport) — להרצה:
  *   cd playwright-visual-compare
  *   npm install
  *   npx playwright install chromium
@@ -13,11 +13,11 @@ import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const root = join(__dirname, "..");
+const root = join(__dirname, "..", "..", "pages");
 
 const pages = [
-  { name: "work-5", url: `file:///${root.replace(/\\/g, "/")}/work-5.html` },
-  { name: "work-6", url: `file:///${root.replace(/\\/g, "/")}/work-6.html` },
+  { name: "work-animation-studies", url: `file:///${root.replace(/\\/g, "/")}/animation-studies.html` },
+  { name: "work-3d-rigging", url: `file:///${root.replace(/\\/g, "/")}/3d-rigging.html` },
 ];
 
 const viewports = [

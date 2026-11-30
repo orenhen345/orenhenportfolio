@@ -7,9 +7,9 @@ npx playwright install chromium
 npm run compare
 ```
 
-ה־PNG נשמרים ב־`screenshots/` — השוו זוגות `work-5_*` מול `work-6_*` באותו viewport.
+ה־PNG נשמרים ב־`screenshots/` — השוו זוגות `work-animation-studies_*` מול `work-3d-rigging_*` באותו viewport.
 
-## QA — מרווח לפריים קונקט (work-5 מול work-6)
+## QA — מרווח לפריים קונקט (work-animation-studies מול work-3d-rigging)
 
 ```bash
 npm run connect-qa

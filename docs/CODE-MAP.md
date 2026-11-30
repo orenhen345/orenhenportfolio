@@ -20,7 +20,7 @@
 
 ```
 index.html              ← דף הבית עצמו (המבנה שלו)
-pages/                  ← 9 עמודי העבודות (work-1.html עד work-9.html)
+pages/                  ← 9 עמודי העבודות (sunset.html, 3d-rigging.html וכו׳)
 media/                  ← CSS + JS + אייקונים של האתר עצמו
   ├─ styles.css         ← עיצוב דף הבית
   ├─ work-page.css      ← עיצוב משותף לכל 9 עמודי העבודות
@@ -33,33 +33,31 @@ raw-sources/            ← חומר גלם שעוד לא פורסם באתר (�
 
 ---
 
-## הבלבול הכי גדול: שם הקובץ ≠ מספר בקוד
+## שם אחד לכל עבודה
 
-**שם הקובץ בתיקיית `pages/` לא תואם למספר הפנימי בקוד.** מפה מלאה (נבדק בפועל):
+מאז 2026-11-30 לכל עבודה יש **שם אחד**, שנגזר מהכותרת שלה: שם הקובץ, ה־class על ה־`<body>` וה־`<title>` זהים.
 
-| קובץ | עבודה בפועל | class פנימי |
+| עבודה | קובץ | class ב־CSS |
 |---|---|---|
-| `pages/work-1.html` | Sunset | `work-8` |
-| `pages/work-2.html` | Animix festival | `work-1` |
-| `pages/work-3.html` | Chasing Stars | `work-9` |
-| `pages/work-4.html` | Animix festival (כותרת כפולה — באג ידוע, לא תוקן) | `work-2` |
-| `pages/work-5.html` | Your way to Save time | `work-3` |
-| `pages/work-6.html` | 3D Animation | `work-4` |
-| `pages/work-7.html` | My Exercises | `work-5` |
-| `pages/work-8.html` | 3D Rigging | `work-6` |
-| `pages/work-9.html` | Jazz night | `work-7` |
+| Sunset | `pages/sunset.html` | `work-sunset` |
+| Animix festival | `pages/animix-festival.html` | `work-animix-festival` |
+| Chasing Stars | `pages/chasing-stars.html` | `work-chasing-stars` |
+| Dan David | `pages/dan-david.html` | `work-dan-david` |
+| Your way to Save time | `pages/your-way-to-save-time.html` | `work-your-way-to-save-time` |
+| 3D Animation | `pages/3d-animation.html` | `work-3d-animation` |
+| Animation Studies | `pages/animation-studies.html` | `work-animation-studies` |
+| 3D Rigging | `pages/3d-rigging.html` | `work-3d-rigging` |
+| Jazz night | `pages/jazz-night.html` | `work-jazz-night` |
 
-**למה זה משנה:** ב־`work-page.css` כתובים כללים לפי ה־class הפנימי (למשל `.work-page.work-8 .something`), לא לפי שם הקובץ. אם תחפש "עמוד 1" ותחפש `work-1` ב־CSS, תמצא בטעות את Animix ולא את Sunset.
-
-**הכלל:** לפני שנוגעים בעמוד ספציפי — קודם פותחים את הקובץ ומחפשים את השורה `<body class="work-page work-X">` בראש הדף. זה המספר האמיתי לחיפוש ב־CSS.
+**למה זה חשוב:** ב־`work-page.css` כתובים כללים לפי ה־class (למשל `.work-page.work-sunset .something`). מחפשים את שם העבודה ומוצאים את הכל.
 
 ---
 
 ## איך בפועל למצוא/לשנות משהו בעמוד מסוים
 
-1. פותחים את `pages/work-N.html` (לפי שם הקובץ) — שם ה**מבנה** (טקסטים, תמונות, כפתורים) של אותו עמוד.
-2. מוצאים בשורות הראשונות את ה־class הפנימי (`work-X`) לפי הטבלה למעלה.
-3. אם זה **עיצוב** (צבע, מרווח, גודל) — מחפשים ב־`media/work-page.css` לפי אותו `work-X`.
+1. פותחים את `pages/<שם-העבודה>.html` — שם ה**מבנה** (טקסטים, תמונות, כפתורים) של אותו עמוד.
+2. אם זה **עיצוב** (צבע, מרווח, גודל) — מחפשים ב־`media/work-page.css` את `work-<שם-העבודה>`.
+3. כותרת העבודה ופסקת התיאור מתחתיה מעוצבות **בחוק אחד משותף** (`.project-name`, `.words-about`) — לא לפי עמוד.
 4. אם זה **התנהגות** (לחיצה, אנימציה) — זה ב־`media/work-page.js` או `media/work-mute.js`.
 
 דף הבית עובד אותו דבר, בלי המספור המבלבל:
