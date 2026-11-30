@@ -1,5 +1,5 @@
 /**
- * צילום מסך מלא של work-animation-studies vs work-3d-rigging (אותו viewport) — להרצה:
+ * צילום מסך מלא של work-animation-studies vs work-3d-modeling-rigging (אותו viewport) — להרצה:
  *   cd playwright-visual-compare
  *   npm install
  *   npx playwright install chromium
@@ -17,7 +17,7 @@ const root = join(__dirname, "..", "..", "pages");
 
 const pages = [
   { name: "work-animation-studies", url: `file:///${root.replace(/\\/g, "/")}/animation-studies.html` },
-  { name: "work-3d-rigging", url: `file:///${root.replace(/\\/g, "/")}/3d-rigging.html` },
+  { name: "work-3d-modeling-rigging", url: `file:///${root.replace(/\\/g, "/")}/3d-modeling-rigging.html` },
 ];
 
 const viewports = [

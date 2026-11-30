@@ -12,9 +12,9 @@
   */
   --work-connect-gap-above: 150px; /* מרווח בין תוכן מעל לבין .work-*-connect-wrap (כמו work-animation-studies) */
   --work-connect-wrap-overflow: visible; /* לא לעטוף ב-hidden — חותך 100vw על .work-connect-frame */
-  --work-connect-stack-z: 4; /* z-index לעטיפה כשצריך מעל מסגרת צבעונית (work-3d-rigging מנטה) */
-  /* work-3d-rigging בלבד: מרווח בין תחתית מלבן הווידאו האחרון (מסגרת מנטה) לפריים קונקט */
-  --work-3d-rigging-gap-mint-to-connect: 50px;
+  --work-connect-stack-z: 4; /* z-index לעטיפה כשצריך מעל מסגרת צבעונית (work-3d-modeling-rigging מנטה) */
+  /* work-3d-modeling-rigging בלבד: מרווח בין תחתית מלבן הווידאו האחרון (מסגרת מנטה) לפריים קונקט */
+  --work-3d-modeling-rigging-gap-mint-to-connect: 50px;
   /* גובה מעבר ה"זיגזג" מהווידאו לתוכן (SVG + fill + min-height) — זהה בכל העמודים.
      42vw שומר על יחס-רוחב-גובה נכון של הצורה; ה-520px היה תקרה תחתונה טובה לדסקטופ
      אבל במסך צר (למשל 390px) 42vw=~164px, אז הרצפה של 520px כפתה עיוות/מתיחה
@@ -95,12 +95,12 @@ body.work-page.work-animation-studies {
   background-color: #ffffcf;
 }
 
-body.work-page.work-3d-rigging {
+body.work-page.work-3d-modeling-rigging {
   background-color: #ffffcf;
   min-height: unset;
 }
 
-html:has(body.work-page.work-3d-rigging) {
+html:has(body.work-page.work-3d-modeling-rigging) {
   height: auto;
   min-height: 0;
   overflow-x: clip;
@@ -108,16 +108,16 @@ html:has(body.work-page.work-3d-rigging) {
   background-color: #ffffcf;
 }
 
-.work-page.work-3d-rigging .work-page-inner {
+.work-page.work-3d-modeling-rigging .work-page-inner {
   min-height: unset;
 }
 
-.work-page.work-3d-rigging .work-3d-rigging-connect-wrap .work-connect-frame {
+.work-page.work-3d-modeling-rigging .work-3d-modeling-rigging-connect-wrap .work-connect-frame {
   flex-grow: 0;
   margin-bottom: 0;
 }
 
-.work-page.work-3d-rigging .work-3d-rigging-connect-wrap .work-connect-frame .home-contact-frame {
+.work-page.work-3d-modeling-rigging .work-3d-modeling-rigging-connect-wrap .work-connect-frame .home-contact-frame {
   margin-bottom: 0;
   padding-bottom: 0;
 }
@@ -461,7 +461,7 @@ body.work-page.work-your-way-to-save-time {
 .work-page.work-your-way-to-save-time .work-content-inner,
 .work-page.work-3d-animation .work-content-inner,
 .work-page.work-animation-studies .work-content-inner,
-.work-page.work-3d-rigging .work-content-inner {
+.work-page.work-3d-modeling-rigging .work-content-inner {
   transform: translateY(-24px);
   padding-top: clamp(5.8rem, 14vh, 8.2rem);
   padding-bottom: 3.25rem;
@@ -779,7 +779,7 @@ body.work-page.work-your-way-to-save-time {
   }
 }
 
-/* Carousel — same mechanism as work-3d-rigging/3D Animation and work-animation-studies/My Exercises:
+/* Carousel — same mechanism as work-3d-modeling-rigging/3D Animation and work-animation-studies/My Exercises:
    active video centered, neighbors peeking out from behind its edges. */
 .work-page.work-dan-david .work-dan-david-carousel {
   position: relative;
@@ -906,7 +906,7 @@ body.work-page.work-your-way-to-save-time {
 .work-page.work-your-way-to-save-time .cyan-project-content > .work-connect-frame,
 .work-page.work-3d-animation .work-3d-animation-connect-wrap .work-connect-frame,
 .work-page.work-animation-studies .work-animation-studies-connect-wrap .work-connect-frame,
-.work-page.work-3d-rigging .work-3d-rigging-connect-wrap .work-connect-frame {
+.work-page.work-3d-modeling-rigging .work-3d-modeling-rigging-connect-wrap .work-connect-frame {
   align-self: stretch;
   margin-top: 0;
   max-height: none;
@@ -1070,7 +1070,7 @@ body.work-page.work-your-way-to-save-time {
 
 /* Three layers: the active video centered on top, and its neighbors peeking
    out from behind its left/right edges — click a peek to bring it forward.
-   Same mechanism as work-3d-rigging/3D Animation's carousel. */
+   Same mechanism as work-3d-modeling-rigging/3D Animation's carousel. */
 .work-page.work-animation-studies .work-animation-studies-frame-slot {
   position: absolute;
   top: 0;
@@ -1186,14 +1186,14 @@ body.work-page.work-your-way-to-save-time {
 }
 
 /*
-  work-3d-rigging: מנטה → פריים קונקט צמודים (בלי פס #12161B ביניהם או בצדדים).
-  המרווח 50px נמצא ב-padding-bottom של .work-3d-rigging-mint-frame (רקע רציף), לא ב-padding על העטיפה הצרה — כך בזום/סקייל אין “חור” כהה מחוץ ל־840px.
+  work-3d-modeling-rigging: מנטה → פריים קונקט צמודים (בלי פס #12161B ביניהם או בצדדים).
+  המרווח 50px נמצא ב-padding-bottom של .work-3d-modeling-rigging-mint-frame (רקע רציף), לא ב-padding על העטיפה הצרה — כך בזום/סקייל אין “חור” כהה מחוץ ל־840px.
 */
-.work-page.work-3d-rigging .work-3d-rigging-connect-wrap {
+.work-page.work-3d-modeling-rigging .work-3d-modeling-rigging-connect-wrap {
   /* .work-content-inner is a flex column with gap:16px — that 16px between this
-     and .work-3d-rigging-mint-frame is empty (nothing paints it), exposing the dark
+     and .work-3d-modeling-rigging-mint-frame is empty (nothing paints it), exposing the dark
      .work-content-fill behind everything. Cancel it here; the real 50px gap
-     is .work-3d-rigging-mint-frame's own padding-bottom, which IS covered (see above). */
+     is .work-3d-modeling-rigging-mint-frame's own padding-bottom, which IS covered (see above). */
   margin-top: -16px;
   flex-shrink: 0;
   width: 100vw;
@@ -1730,7 +1730,7 @@ body.work-page.work-your-way-to-save-time {
 .work-page.work-your-way-to-save-time .work-connect-frame .home-contact-frame,
 .work-page.work-3d-animation .work-connect-frame .home-contact-frame,
 .work-page.work-animation-studies .work-connect-frame .home-contact-frame,
-.work-page.work-3d-rigging .work-connect-frame .home-contact-frame,
+.work-page.work-3d-modeling-rigging .work-connect-frame .home-contact-frame,
 .work-page.work-sunset .work-connect-frame .home-contact-frame,
 .work-page.work-chasing-stars .work-connect-frame .home-contact-frame {
   overflow: hidden;
@@ -1777,14 +1777,14 @@ body.work-page.work-your-way-to-save-time {
   word-wrap: break-word;
 }
 
-/* work-your-way-to-save-time,4,7: section נמתח עם ה-wrapper. work-3d-rigging — min-height:auto (לקסיקון כמו work-animation-studies; לא 100% — זנב גלילה). work-dan-david — clamp */
+/* work-your-way-to-save-time,4,7: section נמתח עם ה-wrapper. work-3d-modeling-rigging — min-height:auto (לקסיקון כמו work-animation-studies; לא 100% — זנב גלילה). work-dan-david — clamp */
 .work-page.work-your-way-to-save-time .work-content-section,
 .work-page.work-3d-animation .work-content-section {
   overflow: visible;
   min-height: 100%;
 }
 
-.work-page.work-3d-rigging .work-content-section {
+.work-page.work-3d-modeling-rigging .work-content-section {
   overflow: visible;
   min-height: auto;
   align-items: flex-start;
@@ -1806,7 +1806,7 @@ body.work-page.work-your-way-to-save-time {
 .work-page.work-your-way-to-save-time .work-content-inner,
 .work-page.work-3d-animation .work-content-inner,
 .work-page.work-animation-studies .work-content-inner,
-.work-page.work-3d-rigging .work-content-inner {
+.work-page.work-3d-modeling-rigging .work-content-inner {
   position: absolute;
   top: 0;
   left: 50%;
@@ -1823,7 +1823,7 @@ body.work-page.work-your-way-to-save-time {
   min-height: clamp(2200px, 230vw, 3200px);
 }
 
-.work-page.work-3d-rigging .work-content-wrapper {
+.work-page.work-3d-modeling-rigging .work-content-wrapper {
   position: relative;
   min-height: auto;
   margin-bottom: 0;
@@ -1853,7 +1853,7 @@ body.work-page.work-your-way-to-save-time {
 .work-page.work-your-way-to-save-time .work-content-svg,
 .work-page.work-3d-animation .work-content-svg,
 .work-page.work-animation-studies .work-content-svg,
-.work-page.work-3d-rigging .work-content-svg {
+.work-page.work-3d-modeling-rigging .work-content-svg {
   z-index: 0;
   top: 0;
   inset: auto 0 auto 0;
@@ -1864,7 +1864,7 @@ body.work-page.work-your-way-to-save-time {
 .work-page.work-your-way-to-save-time .work-content-fill,
 .work-page.work-3d-animation .work-content-fill,
 .work-page.work-animation-studies .work-content-fill,
-.work-page.work-3d-rigging .work-content-fill {
+.work-page.work-3d-modeling-rigging .work-content-fill {
   position: absolute;
   top: calc(var(--work-hero-transition-h) - 2px);
   right: 0;
@@ -1882,8 +1882,8 @@ body.work-page.work-your-way-to-save-time {
 .work-page.work-3d-animation .work-content-inner,
 .work-page.work-animation-studies .work-content-section,
 .work-page.work-animation-studies .work-content-inner,
-.work-page.work-3d-rigging .work-content-section,
-.work-page.work-3d-rigging .work-content-inner {
+.work-page.work-3d-modeling-rigging .work-content-section,
+.work-page.work-3d-modeling-rigging .work-content-inner {
   position: relative;
   z-index: 1;
 }
@@ -1931,8 +1931,8 @@ body.work-page.work-your-way-to-save-time {
   transform: translateY(176px);
 }
 
-/* work-3d-rigging: כותרת + טקסט + פריים מנטה — offset אנכי (1100px = קודם +1500px, הועלה 400px) */
-.work-page.work-3d-rigging .work-content-inner {
+/* work-3d-modeling-rigging: כותרת + טקסט + פריים מנטה — offset אנכי (1100px = קודם +1500px, הועלה 400px) */
+.work-page.work-3d-modeling-rigging .work-content-inner {
   position: relative;
   top: auto;
   left: auto;
@@ -1952,13 +1952,13 @@ body.work-page.work-your-way-to-save-time {
   pointer-events: none;
 }
 
-.work-page.work-3d-rigging .work-3d-rigging-mint-frame,
-.work-page.work-3d-rigging .work-3d-rigging-connect-wrap {
+.work-page.work-3d-modeling-rigging .work-3d-modeling-rigging-mint-frame,
+.work-page.work-3d-modeling-rigging .work-3d-modeling-rigging-connect-wrap {
   pointer-events: auto;
 }
 
 /* כותרת פרויקט + פסקה בלבד — 800px למטה (לא פריים מנטה / קונקט) */
-.work-page.work-3d-rigging .work-3d-rigging-project-heading {
+.work-page.work-3d-modeling-rigging .work-3d-modeling-rigging-project-heading {
   padding-top: 800px;
   box-sizing: border-box;
   /* אותו סידור כמו .work-content-inner, כדי שהמרווח כותרת→תיאור יהיה זהה לשאר הדפים */
@@ -1969,10 +1969,10 @@ body.work-page.work-your-way-to-save-time {
 }
 
 /*
-  work-3d-rigging מנטה: SVG מחוץ לזרימה (absolute) — גובה המיכל = עמודת הווידאו + padding-bottom (מרווח לקונקט).
+  work-3d-modeling-rigging מנטה: SVG מחוץ לזרימה (absolute) — גובה המיכל = עמודת הווידאו + padding-bottom (מרווח לקונקט).
   רקע המיכל שקוף — בלי שכבת #ffffcf מאחורי צורת המנטה (המילוי הירוק מהגרדיאנט ב-SVG בלבד).
 */
-.work-page.work-3d-rigging .work-3d-rigging-mint-frame {
+.work-page.work-3d-modeling-rigging .work-3d-modeling-rigging-mint-frame {
   flex-shrink: 0;
   width: 100vw;
   max-width: none;
@@ -1984,24 +1984,24 @@ body.work-page.work-your-way-to-save-time {
   line-height: 0;
   overflow: hidden;
   background-color: transparent;
-  padding-bottom: var(--work-3d-rigging-gap-mint-to-connect);
+  padding-bottom: var(--work-3d-modeling-rigging-gap-mint-to-connect);
   box-sizing: border-box;
 }
 
-.work-page.work-3d-rigging .work-3d-rigging-mint-frame::after {
+.work-page.work-3d-modeling-rigging .work-3d-modeling-rigging-mint-frame::after {
   /* מכסה את ה-padded-bottom השקוף (היכן שמתגלה #12161B) בצבע מנטה */
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: var(--work-3d-rigging-gap-mint-to-connect);
+  height: var(--work-3d-modeling-rigging-gap-mint-to-connect);
   background: #E0FFEB;
   z-index: 0;
   pointer-events: none;
 }
 
-.work-page.work-3d-rigging .work-3d-rigging-mint-frame > svg {
+.work-page.work-3d-modeling-rigging .work-3d-modeling-rigging-mint-frame > svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2012,7 +2012,7 @@ body.work-page.work-your-way-to-save-time {
 }
 
 /* שני מלבני 16:9 — בזרימה (לא absolute) כדי שגובה המסגרת ייגמר אחרי המלבן התחתון */
-.work-page.work-3d-rigging .work-3d-rigging-mint-frame__videos {
+.work-page.work-3d-modeling-rigging .work-3d-modeling-rigging-mint-frame__videos {
   position: relative;
   z-index: 3;
   margin-left: auto;
@@ -2028,16 +2028,16 @@ body.work-page.work-your-way-to-save-time {
   box-sizing: border-box;
 }
 
-.work-page.work-3d-rigging .work-3d-rigging-mint-frame__slot {
+.work-page.work-3d-modeling-rigging .work-3d-modeling-rigging-mint-frame__slot {
   width: 100%;
   flex-shrink: 0;
 }
 
-.work-page.work-3d-rigging .work-3d-rigging-mint-frame__slot--secondary {
+.work-page.work-3d-modeling-rigging .work-3d-modeling-rigging-mint-frame__slot--secondary {
   margin-top: 50px;
 }
 
-.work-page.work-3d-rigging .work-3d-rigging-video-slot {
+.work-page.work-3d-modeling-rigging .work-3d-modeling-rigging-video-slot {
   position: relative;
   overflow: hidden;
   width: 100%;
@@ -2049,16 +2049,16 @@ body.work-page.work-your-way-to-save-time {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
-.work-page.work-3d-rigging .work-3d-rigging-video-slot--embed {
+.work-page.work-3d-modeling-rigging .work-3d-modeling-rigging-video-slot--embed {
   background: #E0FFEB;
 }
 
 /* מלבן עליון: 16:9 */
-.work-page.work-3d-rigging .work-3d-rigging-video-slot--showreel {
+.work-page.work-3d-modeling-rigging .work-3d-modeling-rigging-video-slot--showreel {
   aspect-ratio: 16 / 9;
 }
 
-.work-page.work-3d-rigging .work-3d-rigging-video-slot iframe {
+.work-page.work-3d-modeling-rigging .work-3d-modeling-rigging-video-slot iframe {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2071,7 +2071,7 @@ body.work-page.work-your-way-to-save-time {
     transform: translateY(-110px);
   }
 
-  .work-page.work-3d-rigging .work-content-inner {
+  .work-page.work-3d-modeling-rigging .work-content-inner {
     --work6-inner-lift: calc(-110px - 1850px + 1100px);
     transform: translateY(var(--work6-inner-lift));
     margin-bottom: var(--work6-inner-lift);
@@ -2137,8 +2137,8 @@ body.work-page.work-your-way-to-save-time {
     margin-top: -150px;
   }
 
-  /* work-3d-rigging mobile: lift the two video rectangles */
-  .work-page.work-3d-rigging .work-3d-rigging-mint-frame__videos {
+  /* work-3d-modeling-rigging mobile: lift the two video rectangles */
+  .work-page.work-3d-modeling-rigging .work-3d-modeling-rigging-mint-frame__videos {
     margin-top: -150px;
   }
 
@@ -2226,7 +2226,7 @@ body.work-page.work-your-way-to-save-time {
   .work-page.work-your-way-to-save-time .cyan-project-content > .work-connect-frame,
   .work-page.work-3d-animation .work-3d-animation-connect-wrap .work-connect-frame,
   .work-page.work-animation-studies .work-animation-studies-connect-wrap .work-connect-frame,
-  .work-page.work-3d-rigging .work-3d-rigging-connect-wrap .work-connect-frame {
+  .work-page.work-3d-modeling-rigging .work-3d-modeling-rigging-connect-wrap .work-connect-frame {
     width: 100vw;
     max-width: none;
     margin-left: calc(50% - 50vw);
@@ -2354,7 +2354,7 @@ body.work-page.work-your-way-to-save-time {
     padding-bottom: 3.5rem;
   }
 
-  .work-page.work-3d-rigging .work-content-inner {
+  .work-page.work-3d-modeling-rigging .work-content-inner {
     --work6-inner-lift: calc(-92px - 1850px + 1100px);
     transform: translateY(var(--work6-inner-lift));
     margin-bottom: var(--work6-inner-lift);
@@ -2427,7 +2427,7 @@ body.work-page.work-your-way-to-save-time {
   .work-page.work-your-way-to-save-time .work-content-wrapper,
   .work-page.work-3d-animation .work-content-wrapper,
   .work-page.work-animation-studies .work-content-wrapper,
-  .work-page.work-3d-rigging .work-content-wrapper,
+  .work-page.work-3d-modeling-rigging .work-content-wrapper,
   .work-page.work-sunset .work-content-wrapper,
   .work-page.work-chasing-stars .work-content-wrapper {
     margin-top: 0;

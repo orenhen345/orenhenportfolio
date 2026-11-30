@@ -72,7 +72,7 @@
 | Your way to Save time | `pages/your-way-to-save-time.html` | `work-your-way-to-save-time` |
 | 3D Animation | `pages/3d-animation.html` | `work-3d-animation` |
 | Animation Studies | `pages/animation-studies.html` | `work-animation-studies` |
-| 3D Rigging | `pages/3d-rigging.html` | `work-3d-rigging` |
+| 3D Modeling & Rigging | `pages/3d-modeling-rigging.html` | `work-3d-modeling-rigging` |
 
 ### שיעורים טכניים שנלמדו (כדי לא לחזור על טעויות)
 - כותרת העבודה (`.project-name`) ופסקת התיאור (`.words-about`) מעוצבות בחוק משותף אחד, כולל מרכוז עצמי (`align-self`/`margin: auto`). לא להוסיף להן override לפי עמוד. בחלק מהדפים (למשל Jazz night, שנמחק מאז) המיכל היה מיושר לשמאל, והמרכוז חייב לבוא מהחוק עצמו.
@@ -95,7 +95,7 @@
 - (ריק)
 
 ## משימות פתוחות (לפי עדיפות)
-1. **דף 3D Rigging** (`pages/3d-rigging.html`) **כתבנית Making Of ל־TA:** תהליך, היררכיית קונטרולרים, weight painting, סקריפטים, לפני/אחרי. צריך לבקש מאורן את החומרים.
+1. **דף 3D Modeling & Rigging** (`pages/3d-modeling-rigging.html`) **כתבנית Making Of ל־TA:** תהליך, היררכיית קונטרולרים, weight painting, סקריפטים, לפני/אחרי. צריך לבקש מאורן את החומרים.
 2. **כיול קליפי ההובר:** 8 הקליפים נמצאים ב־`my_web/previews/`. נשאר לכייל מיקום/זום/התחלה עם `index.html?calibrate` (בעיקר Animix, שבו הפנים של שלומי מחוץ לפריים, ו־Dan David, שיש בו כתוביות צרובות).
 3. להחליט אילו פרויקטים נוספים מקבלים פירוק טכני, ולסדר את הפסיפס בדף הבית כך שעבודות ה־TA יהיו בולטות.
 4. לעבור על `Technical-Artist-Learning-Roadmap.pdf` ולגזור ממנו תוכן או פרויקטים לאתר.
@@ -155,4 +155,8 @@
 - 8 קליפים מאורן, זוהו לפי התוכן מול הכריכות, קודדו לווב (H.264, בלי סאונד, רוחב עד 1280, CRF 25, faststart) ונשמרו ב־`my_web/previews/<slug>.mp4`. סה"כ כ־2.8MB, ו־dan-david הכבד ביותר (1.6MB).
 - נבדק ב־Playwright: כל 8 הכרטיסים מתנגנים בהובר, בלי שגיאות.
 - נשאר: כיול (ראו "משימות פתוחות").
+
+### 2026-11-30 | סשן: ווב — 3D Rigging → 3D Modeling & Rigging
+- לבקשת אורן (תגובה ב־Artifact) העבודה נקראת עכשיו **3D Modeling & Rigging**. לפי כלל "שם אחד": `pages/3d-modeling-rigging.html`, class `work-3d-modeling-rigging` (כולל ה־classים הנגזרים ו־`--work-3d-modeling-rigging-gap-mint-to-connect`), הקליפ `my_web/previews/3d-modeling-rigging.mp4`, title/h1/alt/תווית הכרטיס. קובץ הכריכה נשאר `3D Rigging.png`.
+- `styles.css` v15, `work-page.css` v38. נבדק 390/1440: הכותרת ממורכזת, אין קישורים שבורים. בנייד הכותרת בשתי שורות.
 

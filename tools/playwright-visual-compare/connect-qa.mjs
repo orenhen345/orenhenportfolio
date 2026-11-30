@@ -1,5 +1,5 @@
 /**
- * QA: מרווח בין תוכן מעל לפריים קונקט — work-animation-studies (מקור) מול work-3d-rigging (מטרה ~50px יציב).
+ * QA: מרווח בין תוכן מעל לפריים קונקט — work-animation-studies (מקור) מול work-3d-modeling-rigging (מטרה ~50px יציב).
  * הרצה: npm install && npx playwright install chromium && node connect-qa.mjs
  */
 import { chromium } from "playwright";
@@ -10,7 +10,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..", "..", "pages").replace(/\\/g, "/");
 
 const work5 = `file:///${root}/animation-studies.html`;
-const work6 = `file:///${root}/3d-rigging.html`;
+const work6 = `file:///${root}/3d-modeling-rigging.html`;
 
 const zoomLevels = [0.75, 1, 1.25];
 const viewport = { width: 1280, height: 900 };
@@ -56,13 +56,13 @@ async function main() {
     }, zoom);
     await page.waitForTimeout(1200);
     await page.evaluate(() =>
-      document.querySelector(".work-3d-rigging-connect-wrap")?.scrollIntoView({ block: "end" })
+      document.querySelector(".work-3d-modeling-rigging-connect-wrap")?.scrollIntoView({ block: "end" })
     );
     await page.waitForTimeout(400);
 
     const w6 = await measure(page, {
-      a: ".work-3d-rigging-mint-frame__slot--secondary .work-3d-rigging-video-slot",
-      b: ".work-3d-rigging-connect-wrap .home-contact-frame",
+      a: ".work-3d-modeling-rigging-mint-frame__slot--secondary .work-3d-modeling-rigging-video-slot",
+      b: ".work-3d-modeling-rigging-connect-wrap .home-contact-frame",
     });
 
     results.push({ zoom, work5: w5, work6: w6 });
@@ -75,11 +75,11 @@ async function main() {
   for (const r of results) {
     console.log(`zoom=${r.zoom}`);
     console.log("  work-animation-studies:", r.work5);
-    console.log("  work-3d-rigging:", r.work6);
+    console.log("  work-3d-modeling-rigging:", r.work6);
     if (r.work6.gapPx !== undefined && r.work6.gapPx >= 45 && r.work6.gapPx <= 58) {
-      console.log("  work-3d-rigging: ~50px band OK (45–58)\n");
+      console.log("  work-3d-modeling-rigging: ~50px band OK (45–58)\n");
     } else {
-      console.log("  work-3d-rigging: check gap (target ~50px)\n");
+      console.log("  work-3d-modeling-rigging: check gap (target ~50px)\n");
     }
   }
 }

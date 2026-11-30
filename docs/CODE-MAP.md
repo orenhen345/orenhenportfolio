@@ -20,7 +20,7 @@
 
 ```
 index.html              ← דף הבית עצמו (המבנה שלו)
-pages/                  ← 8 עמודי העבודות (sunset.html, 3d-rigging.html וכו׳)
+pages/                  ← 8 עמודי העבודות (sunset.html, 3d-modeling-rigging.html וכו׳)
 media/                  ← CSS + JS + אייקונים של האתר עצמו
   ├─ styles.css         ← עיצוב דף הבית
   ├─ work-page.css      ← עיצוב משותף לכל 8 עמודי העבודות
@@ -46,7 +46,7 @@ raw-sources/            ← חומר גלם שעוד לא פורסם באתר (�
 | Your way to Save time | `pages/your-way-to-save-time.html` | `work-your-way-to-save-time` |
 | 3D Animation | `pages/3d-animation.html` | `work-3d-animation` |
 | Animation Studies | `pages/animation-studies.html` | `work-animation-studies` |
-| 3D Rigging | `pages/3d-rigging.html` | `work-3d-rigging` |
+| 3D Modeling & Rigging | `pages/3d-modeling-rigging.html` | `work-3d-modeling-rigging` |
 
 **למה זה חשוב:** ב־`work-page.css` כתובים כללים לפי ה־class (למשל `.work-page.work-sunset .something`). מחפשים את שם העבודה ומוצאים את הכל.
 

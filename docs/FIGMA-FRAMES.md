@@ -26,7 +26,7 @@
 | Your way to Save time | `pages/your-way-to-save-time.html` | `work-your-way-to-save-time` |
 | 3D Animation | `pages/3d-animation.html` | `work-3d-animation` |
 | Animation Studies | `pages/animation-studies.html` | `work-animation-studies` |
-| 3D Rigging | `pages/3d-rigging.html` | `work-3d-rigging` |
+| 3D Modeling & Rigging | `pages/3d-modeling-rigging.html` | `work-3d-modeling-rigging` |
 
 ## פרוטוטיפ Figma נפרד
 
