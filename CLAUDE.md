@@ -2,10 +2,10 @@
 
 This repo is worked on by **two Claude sessions in parallel**: Claude Code on Oren's Windows PC, and Claude Code on the web (claude.ai/code). Neither remembers past conversations. **`docs/PROJECT-LOG.md` is the shared memory and single source of truth for project status.**
 
-1. **At session start:** `git pull`, then read `docs/PROJECT-LOG.md` (status, "in progress", open tasks, last log entries). Register your task under "בעבודה עכשיו" before touching files.
+1. **At session start:** `git checkout DEV && git pull origin DEV`, then read `docs/PROJECT-LOG.md` (status, "in progress", open tasks, last log entries). Register your task under "בעבודה עכשיו" before touching files.
 2. **At session end / after each milestone:** append a dated entry to the log, update status + open tasks, clear your "in progress" line — in the same commit as the work.
 3. **Respond to Oren in Hebrew**, in plain terms (he's a designer, not a programmer). Pause for approval before non-trivial changes.
-4. **Never push to `main` without Oren's explicit go-ahead in that moment** (`main` = live site). The web session works on its own branch; merging to `main` only with approval.
+4. **Branches:** `DEV` is the shared working branch for **both** sessions — commit and push all work there (run `git pull --rebase origin DEV` before every push; on conflict, stop and ask Oren). `main` = live site, final releases only: merge `DEV` → `main` **only with Oren's explicit go-ahead in that moment**, when something is finished.
 5. **Measure, don't guess:** verify layout changes with Playwright (390px mobile + 1440px desktop) before reporting done.
 
 # Project Context
