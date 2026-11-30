@@ -21,25 +21,55 @@
   var MUTE_ICON_HOLLOW_STATIC = '../media/icons/Speaker-2--Streamline-Core-Remix.png';
   var MUTE_ICON_BLACK = '../media/icons/Speaker-2--Streamline-Plump.png';
 
-  function hollowFramePath(i) {
+  function hollowFrameUrl(i) {
     return '../media/icons/icon animation/icon_' + String(i).padStart(5, '0') + '.png';
   }
 
-  function blackFramePath(i) {
+  function blackFrameUrl(i) {
     return '../media/icons/black icon animation/Speaker-2--Streamline-Plump_' + String(i).padStart(5, '0') + '.png';
   }
 
-  // Swapping img.src every ~41ms (24fps) is fine on localhost but over a real
-  // network each swap aborts the previous frame's still-in-flight request —
-  // the animation looks broken/stuck even though it lands on the right icon
-  // at the end. Preloading every frame once means later src swaps just hit
-  // the browser cache instead of the network.
-  for (var _pf = 0; _pf < MUTE_FRAME_COUNT; _pf++) {
-    new Image().src = hollowFramePath(_pf);
-    new Image().src = blackFramePath(_pf);
+  // Each frame is fetched ONCE into memory (blob: URL) and the loop swaps between
+  // those — swapping plain file URLs re-requests the file on every swap when the
+  // host doesn't allow caching, and the icon looks frozen (same fix as home.js).
+  var hollowBlobUrls = [];
+  var blackBlobUrls = [];
+  function hollowFramePath(i) { return hollowBlobUrls[i] || hollowFrameUrl(i); }
+  function blackFramePath(i) { return blackBlobUrls[i] || blackFrameUrl(i); }
+
+  function fetchFrame(url, store, i) {
+    if (!window.fetch || !window.URL || !URL.createObjectURL) return Promise.resolve();
+    return fetch(url).then(function(r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.blob();
+    }).then(function(b) {
+      store[i] = URL.createObjectURL(b);
+    }).catch(function() {});
   }
 
+  var hollowFetches = [];
+  for (var _pf = 0; _pf < MUTE_FRAME_COUNT; _pf++) {
+    hollowFetches.push(fetchFrame(hollowFrameUrl(_pf), hollowBlobUrls, _pf));
+    fetchFrame(blackFrameUrl(_pf), blackBlobUrls, _pf);
+  }
+
+  var hollowFramesLoaded = false;
+  var muteLoopPending = false;
+  Promise.race([
+    Promise.all(hollowFetches),
+    new Promise(function(res) { setTimeout(res, 3000); })
+  ]).then(function() {
+    hollowFramesLoaded = true;
+    if (muteLoopPending) { muteLoopPending = false; runMuteFrameLoop(); }
+  });
+
   function startMuteFrameLoop() {
+    if (muteFrameTimer || !muteFrameImg) return;
+    if (!hollowFramesLoaded) { muteLoopPending = true; return; }
+    runMuteFrameLoop();
+  }
+
+  function runMuteFrameLoop() {
     if (muteFrameTimer || !muteFrameImg) return;
     hollowLoopActive = true;
     muteFrameImg.classList.add('work-mute-frame--anim');
@@ -51,6 +81,7 @@
 
   function stopMuteFrameLoop() {
     hollowLoopActive = false;
+    muteLoopPending = false;
     if (muteFrameImg) muteFrameImg.classList.remove('work-mute-frame--anim');
     if (muteFrameTimer) {
       window.clearInterval(muteFrameTimer);
@@ -60,6 +91,7 @@
 
   function finishIntoBlackTail() {
     hollowLoopActive = false;
+    muteLoopPending = false;
     if (muteFrameTimer) {
       window.clearInterval(muteFrameTimer);
       muteFrameTimer = null;
