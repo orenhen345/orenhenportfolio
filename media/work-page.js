@@ -1,3 +1,23 @@
+// --- Frame-sequence helper (used by page scripts, e.g. Chasing Stars' PNG loops) ---
+// Swapping img.src between plain file URLs re-requests the file on every swap when the
+// host doesn't allow caching (claude.ai artifact preview, slow networks) and the loop
+// looks frozen. preloadFrames() fetches each frame ONCE into memory (blob: URL) and
+// returns frameAt(i): the in-memory URL when ready, otherwise the plain file URL.
+window.preloadFrames = function (urls) {
+  var blobs = new Array(urls.length);
+  if (window.fetch && window.URL && URL.createObjectURL) {
+    urls.forEach(function (u, i) {
+      fetch(u).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.blob();
+      }).then(function (b) {
+        blobs[i] = URL.createObjectURL(b);
+      }).catch(function () {});
+    });
+  }
+  return function frameAt(i) { return blobs[i] || urls[i]; };
+};
+
 (function () {
   var fixed = document.querySelector(".work-video-fixed");
   if (!fixed) return;
