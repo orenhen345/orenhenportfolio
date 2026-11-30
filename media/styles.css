@@ -394,7 +394,7 @@ body {
 .hero-welcome-title {
   font-family: "Welcome-Bernhc", sans-serif;
   font-size: clamp(3.5rem, 16vw, 11rem);
-  color: var(--accent);
+  color: #faa94c; /* כתום־משמש (סבב 2, בחירת אורן) — היה תכלת var(--accent) */
   white-space: nowrap; /* keep letters in the same word/line when compressing */
 }
 

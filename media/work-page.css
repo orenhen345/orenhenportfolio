@@ -2861,13 +2861,50 @@ body.work-page.work-chasing-stars {
   object-fit: contain;
 }
 
+/* האזור הצבעוני של Chasing Stars: סגול מלא עם גלים בראשו (הגלים מ־Animation Studies),
+   כמו האזורים הצבעוניים בשאר העבודות. --cs-edge-h = גובה פס הגלים (150/1920 מהרוחב);
+   מעליו הרקע שקוף כדי שהשחור ייראה בין הגלים. */
 .cs-body {
+  --cs-edge-h: calc(100vw * 150 / 1920);
   position: relative;
   z-index: 1;
   width: 100%;
-  background: linear-gradient(180deg, #12161b 0%, #2d1b92 100%);
-  padding: 60px 1.5rem;
+  background: linear-gradient(
+    180deg,
+    transparent 0,
+    transparent var(--cs-edge-h),
+    #2d1b92 var(--cs-edge-h),
+    #24157a 100%
+  );
+  padding: calc(60px + var(--cs-edge-h)) 1.5rem 60px;
   text-align: center;
+}
+
+.cs-body > .cs-edge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: var(--cs-edge-h);
+  pointer-events: none;
+}
+
+.cs-body > :not(.cs-edge) {
+  position: relative;
+  z-index: 1;
+}
+
+/* הטקסט שמעל מוזז למטה ויזואלית (translateY) בלי לשמור לעצמו מקום — רווח כדי שהגלים לא יעלו עליו */
+.work-page.work-chasing-stars .cs-body {
+  margin-top: 40px;
+}
+
+@media (max-width: 900px) {
+  .work-page.work-chasing-stars .cs-body {
+    margin-top: 60px;
+  }
 }
 
 /* Real content pulled from the live itch.io page (oriperez.itch.io/chasing-stars) —
