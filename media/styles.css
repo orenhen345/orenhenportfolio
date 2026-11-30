@@ -328,6 +328,77 @@ body {
   display: block;
 }
 
+/* תצוגה מקדימה בהובר — וידאו קצר מעל תמונת הכריכה (media/mosaic-preview.js).
+   מיקום / זום / משך מעבר מגיעים מ־data-preview-* על כל כרטיס. */
+.mosaic-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--preview-pos, 50% 50%);
+  transform: scale(var(--preview-zoom, 1));
+  opacity: 0;
+  transition: opacity var(--preview-fade, 350ms) ease;
+  pointer-events: none;
+}
+
+.mosaic-card.is-previewing .mosaic-preview {
+  opacity: 1;
+}
+
+/* מצב כיול (index.html?calibrate) */
+.preview-calibrating .mosaic-card.is-calibrating {
+  outline: 3px solid #faa94c;
+  outline-offset: 2px;
+}
+
+.pvc-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10000;
+  width: min(360px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(18, 16, 20, 0.94);
+  color: #f3efe9;
+  font: 14px/1.4 system-ui, sans-serif;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.pvc-head { margin-bottom: 8px; }
+.pvc-missing { margin: 6px 0; color: #ffb4a8; }
+.pvc-row { display: grid; grid-template-columns: 1fr; gap: 2px; margin: 8px 0; }
+.pvc-row input { width: 100%; accent-color: #faa94c; direction: ltr; }
+.pvc-row output { font-variant-numeric: tabular-nums; color: #faa94c; }
+.pvc-line {
+  width: 100%;
+  margin-top: 8px;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #0d0c0f;
+  color: #ddd;
+  font: 12px/1.4 ui-monospace, monospace;
+  direction: ltr;
+  resize: vertical;
+}
+.pvc-btns { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.pvc-btns button {
+  flex: 1;
+  min-height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: #faa94c;
+  color: #1a1209;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pvc-btns .pvc-copy-all { background: transparent; color: #faa94c; border: 1px solid #faa94c; }
+
 .mosaic-cta {
   position: absolute;
   right: 0;
