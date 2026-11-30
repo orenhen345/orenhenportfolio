@@ -454,7 +454,7 @@ body {
   font-family: "Mikhmoret-Rounded", sans-serif;
   font-size: clamp(0.85rem, 2.2vw, 1.35rem);
   line-height: 1.45;
-  color: var(--accent);
+  color: #faa94c; /* אותו כתום־משמש כמו WELCOME (בקשת אורן) */
   letter-spacing: 0.02em;
 }
 
