@@ -1227,7 +1227,14 @@ body.work-page.work-your-way-to-save-time {
      tall viewBox (preserveAspectRatio="xMidYMin meet", not "none") — without
      a matching fill behind it, everything below that band shows the black
      .work-content-fill instead of a continuous peach backdrop. */
-  background-color: #edd4c8;
+  /* פס עליון שקוף בגובה ה"שיניים" של ה־SVG — כדי שהזיגזג ייראה מעל השחור
+     (כמו ב־Animix). רוחב ה־SVG = רוחב המסך + 84px, גובה השיניים = 137/1916 מהרוחב. */
+  background: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc((100vw + 84px) * 0.0715),
+    #edd4c8 calc((100vw + 84px) * 0.0715)
+  );
 }
 
 /* Pink blob out of flow — crop height = in-flow overlay; overflow:hidden clips SVG past connect (lexicon, same as work-animation-studies). */
