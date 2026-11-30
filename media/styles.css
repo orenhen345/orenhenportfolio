@@ -537,6 +537,19 @@ body {
   isolation: isolate;
 }
 
+/* צל שנופל מהמסך הכהה שמעל על אזור "מי אני" — כאילו הכהה מונח מעליו (בקשת אורן) */
+.home-contact-frame::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: clamp(28px, 3.5vw, 56px);
+  background: linear-gradient(to bottom, rgba(18, 16, 20, 0.45), rgba(18, 16, 20, 0.12) 45%, rgba(18, 16, 20, 0));
+  pointer-events: none;
+}
+
 .home-contact-bg {
   position: absolute;
   inset: 0;
