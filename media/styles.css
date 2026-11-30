@@ -241,6 +241,12 @@ body {
     height: 56.25vw;
   }
 
+  /* השיניים של הרקע הכהה חייבות לשבת תמיד על הסרטון: בנייד הסרטון נגמר ב־56.25vw,
+     ובלי חפיפה מלאה בגובה השיניים רואים בין השיניים פס מרקע הדף (בקשת אורן). */
+  .hero-scroll-content {
+    margin-top: calc(-1 * var(--hero-frame-h) - 2px);
+  }
+
   /* Tap the video to expand it to fullscreen; swipe down (or tap again) to
      shrink it back to its place at the top of the page. */
   .hero-video-expand-trigger {

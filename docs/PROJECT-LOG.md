@@ -160,3 +160,7 @@
 - לבקשת אורן (תגובה ב־Artifact) העבודה נקראת עכשיו **3D Modeling & Rigging**. לפי כלל "שם אחד": `pages/3d-modeling-rigging.html`, class `work-3d-modeling-rigging` (כולל ה־classים הנגזרים ו־`--work-3d-modeling-rigging-gap-mint-to-connect`), הקליפ `my_web/previews/3d-modeling-rigging.mp4`, title/h1/alt/תווית הכרטיס. קובץ הכריכה נשאר `3D Rigging.png`.
 - `styles.css` v15, `work-page.css` v38. נבדק 390/1440: הכותרת ממורכזת, אין קישורים שבורים. בנייד הכותרת בשתי שורות.
 
+### 2026-11-30 | סשן: ווב — בית: שיניים על הסרטון בנייד
+- בנייד/טאבלט (עד 900px) הסרטון בבית נגמר ב־56.25vw, ורצועת השיניים חפפה רק 20px, אז בין השיניים נראה פס מרקע הדף (`#c9b8e0`). עכשיו `.hero-scroll-content` עולה בגובה השיניים המלא (`calc(-1 * var(--hero-frame-h) - 2px)`), רק במדיה של עד 900px. בדסקטופ הסרטון 100vh, ולא היה צורך.
+- נבדק 390/768/900/1440: אין פס, וכפתור ההשתקה לחיץ בכל הרוחבים (elementFromPoint). `styles.css` v16.
+
