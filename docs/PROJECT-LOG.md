@@ -191,3 +191,7 @@
 - נכנס לאתר החי: שמות אחידים, טיפוגרפיה, מחיקת Jazz night ובר התוכנות, צורות ב־3D Animation ו־Chasing Stars, צבעי WELCOME, צל ביצירת קשר, תצוגה מקדימה בהובר + `?calibrate`, 3D Modeling & Rigging עם אנימציות הדמות, ותיקוני אנימציות הפריימים.
 - שים לב: כתובות ישנות `pages/work-N.html` כבר לא קיימות באתר החי.
 
+### 2026-11-30 | סשן: ווב — הוסרו אנימציות הדמות מ־3D Modeling & Rigging
+- לבקשת אורן (תגובה ב־Artifact): נמחקו שורת 5 האנימציות (HTML), חוקי `.work-3d-modeling-rigging-anim-row` (CSS) והקבצים `my_web/pages/3d-modeling-rigging/rig-anim-*.webp`. הכלי `tools/matte-loop-webp.py` נשאר לשימוש עתידי. `work-page.css` v40. הדף חזר לפריסה הקודמת (50px מהווידאו לקונקט), בלי שגיאות.
+- **הבקשה נכתבה לפני הדחיפה ל־main**, אז באתר החי האנימציות עדיין מופיעות. המחיקה נמצאת רק ב־DEV עד אישור של אורן.
+
